@@ -1,0 +1,55 @@
+name: C CI Pipeline (Build, Test, Package, Simulated Deploy)
+
+on:
+  push:
+    branches: [ main ] 
+  pull_request:
+    branches: [ main ] 
+
+jobs:
+  build-and-test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    
+    - name: 1. Checkout Code
+      uses: actions/checkout@v4
+
+  
+    - name: 2. Build Application Artifact (main.c)
+      run: |
+        echo "--- Starting Build Stage ---"
+        # Compile main.c into an executable named 'my_app'
+        gcc main.c -o my_app
+        echo "Application 'my_app' compiled successfully."
+        
+  
+    - name: 3. Run Unit Tests (test_main.c)
+      run: |
+        echo "--- Starting Unit Tests Stage ---"
+        # Compile test_main.c into an executable named 'my_tests'
+        gcc test_main.c -o my_tests
+        # Run the tests
+        ./my_tests
+        echo "Unit Tests completed successfully."
+
+    - name: 4. Upload Build Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: simple-c-app-artifact
+        path: my_app
+        retention-days: 1 
+
+
+    - name: 5. Simulated Deployment with Secured Variable
+      run: |
+        echo "--- Starting Simulated Deploy Stage ---"
+        echo "Simulating Artifact download from previous stage..."
+        
+        # Accessing the required 'securely masked API key' (DUMMY_API_KEY)
+        echo "Simulating use of secured secret API Key..."
+        echo "Retrieved secure key prefix: ${{ secrets.DUMMY_API_KEY }}..."
+        
+        # Log message confirming the step completion
+        echo "Simulated Deployment stage finished successfully."
